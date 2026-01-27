@@ -3,6 +3,7 @@ import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { getWebSiteSchema, getOrganizationSchema } from "../lib/schema";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -20,21 +21,21 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://REPLACE_AFTER_VERCE
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: "Oraciones para la tristeza - Consuelo, esperanza y paz para el corazón cansado",
-  description: "Oraciones y reflexiones para el desánimo, las lágrimas y el corazón cansado; para recibir consuelo, esperanza y una paz que sostiene.",
-  keywords: ["oraciones para la tristeza", "oración para el desánimo", "oración cuando estoy triste", "oraciones por consuelo", "oraciones para el corazón roto"],
+  title: "Oraciones de agradecimiento - Cultiva un corazón agradecido con Dios",
+  description: "Oraciones originales para dar gracias a Dios por la vida, la familia y las bendiciones; para cultivar un corazón agradecido cada día, incluso en tiempos difíciles.",
+  keywords: ["oraciones de agradecimiento", "oración para dar gracias a Dios", "oración de gratitud diaria", "oraciones de agradecimiento por la vida", "corazón agradecido"],
   openGraph: {
-    title: "Oraciones para la tristeza",
-    description: "Oraciones y reflexiones para el desánimo, las lágrimas y el corazón cansado; para recibir consuelo, esperanza y una paz que sostiene.",
+    title: "Oraciones de agradecimiento",
+    description: "Oraciones originales para dar gracias a Dios por la vida, la familia y las bendiciones; para cultivar un corazón agradecido cada día, incluso en tiempos difíciles.",
     url: baseUrl,
-    siteName: "Oraciones para la tristeza",
+    siteName: "Oraciones de agradecimiento",
     locale: "es_ES",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Oraciones para la tristeza",
-    description: "Oraciones y reflexiones para el desánimo, las lágrimas y el corazón cansado; para recibir consuelo, esperanza y una paz que sostiene.",
+    title: "Oraciones de agradecimiento",
+    description: "Oraciones originales para dar gracias a Dios por la vida, la familia y las bendiciones; para cultivar un corazón agradecido cada día, incluso en tiempos difíciles.",
   },
 };
 
@@ -45,6 +46,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className="scroll-smooth">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              getWebSiteSchema(),
+              getOrganizationSchema(),
+            ]),
+          }}
+        />
+      </head>
       <body
         className={`${fraunces.variable} ${inter.variable} antialiased bg-[var(--background)] text-[var(--foreground)]`}
       >

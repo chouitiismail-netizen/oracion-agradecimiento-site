@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { getAllPages, getPageBySlug, getRelatedSpiritualPages } from '../../lib/content';
 import Container from '../../components/ui/Container';
 import Card from '../../components/ui/Card';
+import { getArticleSchema, getBreadcrumbSchema, getWebPageSchema } from '../../lib/schema';
 
 export async function generateStaticParams() {
     return getAllPages().map((p) => ({ slug: p.slug }));
@@ -37,7 +38,7 @@ export async function generateMetadata({
             title: page.metaTitle || page.title,
             description: page.metaDescription,
             url: `${baseUrl}/${slug}`,
-            siteName: "Oraciones para la tristeza",
+            siteName: "Oraciones de agradecimiento",
             locale: "es_ES",
             type: "article",
         },
@@ -62,8 +63,29 @@ export default async function ArticlePage({
     // Parse content sections
     const sections = parseContent(page.content);
 
+    // Prepare schema data
+    const schemaPage = {
+        slug: page.slug,
+        title: page.title,
+        metaDescription: page.metaDescription,
+        publishedAt: page.publishedAt,
+        updatedAt: page.updatedAt,
+        category: page.category,
+    };
+
     return (
         <div className="min-h-screen pb-8">
+            {/* JSON-LD Structured Data */}
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(
+                        isLegal
+                            ? [getWebPageSchema(schemaPage)]
+                            : [getArticleSchema(schemaPage), getBreadcrumbSchema(schemaPage)]
+                    ),
+                }}
+            />
             <Container maxWidth="md" className="pt-6 space-y-6">
                 {/* Breadcrumb - only for spiritual pages */}
                 {!isLegal && (
